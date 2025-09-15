@@ -11,7 +11,7 @@ describe('ScheduleSidebarComponent', () => {
     time: '10:00',
     duration: 60,
     host: {
-      photo: '/assets/images/host.jpg',
+      photo: '/images/host.jpg',
       firstName: 'John',
       lastName: 'Doe',
       profession: 'Software Engineer'

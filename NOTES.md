@@ -52,7 +52,6 @@ interface SchedulerState {
   ├── core/           # Services, GraphQL config
   ├── features/       # Feature modules
   ├── shared/         # Reusable components, pipes, utils
-  └── assets/         # Static assets
   ```
 
 **Decision**: Multi-step wizard pattern
