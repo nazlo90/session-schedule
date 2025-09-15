@@ -113,7 +113,7 @@ interface SchedulerState {
 ## Known Limitations & Trade-offs
 
 ### 1. Mobile Responsiveness
-- **Limitation**: No mobile version implemented
+- **Limitation**: Poor mobile version implemented
 - **Impact**: Limited accessibility on mobile devices
 - **Future Consideration**: Responsive design implementation needed
 

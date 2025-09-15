@@ -4,7 +4,7 @@ import { SessionPage } from '../../../../shared/models/session.types';
 @Component({
   selector: 'app-schedule-sidebar',
   template: `
-    <div class="w-[280px] bg-white border-r border-gray-100 p-5 flex flex-col gap-6">
+    <div class="w-full lg:w-[280px] bg-white border-r border-gray-100 p-5 flex flex-col gap-6">
       <div class="flex items-center gap-3">
         <img [src]="session?.host?.photo" alt="host" class="w-20 h-20 rounded-full object-cover" />
         <div class="flex-1">
@@ -24,11 +24,11 @@ import { SessionPage } from '../../../../shared/models/session.types';
 
       <div class="flex flex-col gap-3">
         <div class="flex items-center gap-3">
-          <img src="/assets/images/clock.svg" class="w-6 h-6" alt="">
+          <img src="/images/clock.svg" class="w-6 h-6" alt="">
           <span class="text-sm font-medium text-black">{{ session?.duration }}min</span>
         </div>
         <div class="flex items-center gap-3">
-          <img src="/assets/images/meets.svg" class="w-6 h-6" alt="">
+          <img src="/images/meets.svg" class="w-6 h-6" alt="">
           <span class="text-sm font-medium text-black">Google meets</span>
         </div>
       </div>

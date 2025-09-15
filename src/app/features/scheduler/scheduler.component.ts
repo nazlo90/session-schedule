@@ -5,6 +5,7 @@ import { switchMap, of, filter } from 'rxjs';
 import { SessionPage, DateAvailability } from '../../shared/models/session.types';
 import { SessionApiService } from '../../core/services/session-api.service';
 import { SchedulerStateService } from '../../core/services/scheduler-state.service';
+import { ViewportService } from '../../core/services/viewport.service';
 import { ScheduleHeaderComponent } from './components/schedule-header/schedule-header.component';
 import { ScheduleSidebarComponent } from './components/schedule-sidebar/schedule-sidebar.component';
 import { StepConfirmComponent } from './components/step-confirm/step-confirm.component';
@@ -29,6 +30,7 @@ import { v4 as uuidv4 } from 'uuid';
 export class SchedulerComponent implements OnInit {
   private readonly api = inject(SessionApiService);
   public readonly state = inject(SchedulerStateService);
+  public readonly viewport = inject(ViewportService);
   private readonly sessionId = signal(uuidv4());
 
   readonly sessionPage = toSignal<SessionPage | null>(

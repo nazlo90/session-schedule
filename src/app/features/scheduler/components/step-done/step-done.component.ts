@@ -8,7 +8,7 @@ import { SessionPage } from '../../../../shared/models/session.types';
       <div class="flex flex-col items-center p-10 px-4 gap-6 w-[100%]">
 
         <div class="flex flex-col items-center gap-2">
-          <img src="/assets/images/check-circle.svg" alt="">
+          <img src="/images/check-circle.svg" alt="">
           <div class="font-inter font-semibold text-[21px] leading-[125%] text-black text-center">
             Booking Successful
           </div>

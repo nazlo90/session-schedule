@@ -7,7 +7,7 @@ import { getCurrentTimezone } from '../../../../shared/utils/current-timezone';
   selector: 'app-step-date',
   imports: [CalendarComponent],
   template: `
-    <div class="w-[400px] bg-white border-r border-gray-100 p-5 flex flex-col gap-4">
+    <div class="w-full lg:w-[400px] bg-white border-r border-gray-100 p-5 flex flex-col gap-4">
       <div class="flex flex-col gap-4">
         <div class="flex flex-col gap-2">
           <h3 class="text-base font-semibold text-black">Select date:</h3>
