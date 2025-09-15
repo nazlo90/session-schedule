@@ -1,0 +1,85 @@
+::ng-deep {
+  .cal-month-view {
+    .cal-header {
+      .cal-cell-row {
+        gap: 0;
+      }
+
+      .cal-cell {
+        font-weight: 400;
+        font-size: 12px;
+        color: #979797;
+
+        &:hover {
+          background: transparent;
+        }
+      }
+
+      &:hover {
+        background: transparent;
+      }
+    }
+
+    .cal-days {
+      border: none;
+
+      > div {
+        margin: 4px 0;
+      }
+
+      .cal-cell-row {
+        gap: 4px;
+        border: none;
+
+        &:hover {
+          background: transparent;
+        }
+
+        .cal-day-cell {
+          font-weight: 500;
+          font-size: 15px;
+          color: #220936;
+          min-height: 34px;
+
+          &:not(:last-child) {
+            border: none;
+          }
+
+          &:hover {
+            background: transparent;
+          }
+
+          .cal-cell {
+            width: 100%;
+            border: 1px solid #DEE0E8;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+
+            &.disabled-day {
+              border-color: #F4F4F5;
+              background: #fff;
+              color: #22093640;
+              cursor: default;
+            }
+
+            &.empty-day {
+              border-color: #FAFAFA;
+              background: #FAFAFA;
+              cursor: default;
+            }
+
+            &:hover:not(.disabled-day):not(.empty-day),
+            &.selected {
+              background: #000;
+              border-color: #000;
+              color: #fff;
+            }
+          }
+        }
+      }
+    }
+  }
+}

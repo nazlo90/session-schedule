@@ -1,0 +1,49 @@
+<div class="flex items-center justify-center gap-4 mb-3">
+  <div
+    mwlCalendarPreviousView
+    [view]="view"
+    [(viewDate)]="viewDate"
+  ><img src="/assets/images/arrow-left.svg" class="w-4 h-4 cursor-pointer" alt=""></div>
+
+  <div class="bg-gray-100 px-6 py-2 rounded-full">
+    <span class="text-xs font-medium text-black">{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</span>
+  </div>
+
+  <div
+    mwlCalendarNextView
+    [view]="view"
+    [(viewDate)]="viewDate"
+  ><img src="/assets/images/arrow-right.svg" class="w-4 h-4 cursor-pointer" alt=""></div>
+</div>
+
+<div>
+  <mwl-calendar-month-view
+    [viewDate]="viewDate"
+    [headerTemplate]="customHeader"
+    [cellTemplate]="customCellTemplate"
+    (dayClicked)="dayClicked($event.day)"
+  />
+</div>
+
+<ng-template #customHeader let-days="days">
+  <div role="row" class="cal-cell-row cal-header">
+    @for (day of days; track $index) {
+      <div tabindex="0" role="columnheader" class="cal-cell">
+        {{ customDayNames[day.date.getDay()] }}
+      </div>
+    }
+  </div>
+</ng-template>
+
+<ng-template #customCellTemplate let-day="day">
+  <div
+    class="cal-cell"
+    [class.disabled-day]="!isAvailable(day.date)"
+    [class.empty-day]="!day.inMonth"
+    [class.selected]="isSelected(day.date)"
+  >
+    @if (day.inMonth) {
+      {{ day.date | date:'d' }}
+    }
+  </div>
+</ng-template>

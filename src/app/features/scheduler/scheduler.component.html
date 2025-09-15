@@ -1,0 +1,43 @@
+<div class="min-h-screen p-1 bg-gray-50">
+  <div class="w-full max-w-[960px] mx-auto my-9 bg-white border border-gray-200 rounded-xl relative overflow-hidden px-4 sm:px-6">
+    <app-schedule-header></app-schedule-header>
+
+    <div class="flex h-full">
+      @if ((state.getState().step) !== 4) {
+        <app-schedule-sidebar [session]="sessionPage()"></app-schedule-sidebar>
+      }
+
+      @if ((state.getState().step) === 1 || (state.getState().step) === 2) {
+        <app-step-date
+          [session]="sessionPage()"
+          [availableDates]="availableDates()"
+          [selectedDate]="state.getState().selectedDate"
+          (dateSelected)="state.setState({ selectedDate: $event, step: 2 })">
+        </app-step-date>
+      }
+
+      @if ((state.getState().step) === 2) {
+        <app-step-time
+          [availableDates]="availableDates()"
+          [selectedDate]="state.getState().selectedDate"
+          (timeSelected)="state.setState({ selectedTime: $event, step: 3 })"
+          (back)="state.goToStep(1)">
+        </app-step-time>
+      }
+
+      @if ((state.getState().step) === 3) {
+        <app-step-confirm
+          class="flex-1"
+          [session]="sessionPage()"
+          [state]="state.getState()"
+          (confirm)="state.goToStep(4)"
+          (back)="state.goToStep(2)">
+        </app-step-confirm>
+      }
+
+      @if ((state.getState().step) === 4) {
+        <app-step-done class="flex-1" [session]="sessionPage()"></app-step-done>
+      }
+    </div>
+  </div>
+</div>
